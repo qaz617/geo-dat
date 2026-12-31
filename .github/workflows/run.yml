@@ -183,6 +183,8 @@ jobs:
       - name: Build geosite.db and srs file
         env:
           NO_SKIP: true
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ACCESS_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           cd sing-geosite || exit 1
           sed -i 's/os.Stdout.WriteString("::set-output name=" + name + "::" + content + "\\n")/if f, _ := os.OpenFile(os.Getenv("GITHUB_OUTPUT"), os.O_APPEND|os.O_WRONLY|os.O_CREATE, 0644); f != nil { defer f.Close(); f.WriteString(name + "=" + content + "\\n") }/g' main.go
